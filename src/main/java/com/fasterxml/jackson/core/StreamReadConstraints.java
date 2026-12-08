@@ -91,4 +91,42 @@ public class StreamReadConstraints {
                     depth, _maxNestingDepth));
         }
     }
+
+    /**
+     * Convenience method that can be used to verify that a
+     * length of an integral number does not exceed the maximum
+     * specified by this constraints object: if it does, a
+     * {@link StreamConstraintsException}
+     * is thrown.
+     *
+     * @param length Length of number in input units
+     *
+     * @throws StreamConstraintsException If length exceeds maximum
+     */
+    public void validateIntegerLength(int length) throws StreamConstraintsException
+    {
+        if (length > _maxNumLen) {
+            throw new StreamConstraintsException(String.format("Number value length (%d) exceeds the maximum allowed (%d)",
+                    length, _maxNumLen));
+        }
+    }
+
+    /**
+     * Convenience method that can be used to verify that a
+     * length of a floating-point number does not exceed the maximum
+     * specified by this constraints object: if it does, a
+     * {@link StreamConstraintsException}
+     * is thrown.
+     *
+     * @param length Length of number in input units
+     *
+     * @throws StreamConstraintsException If length exceeds maximum
+     */
+    public void validateFPLength(int length) throws StreamConstraintsException
+    {
+        if (length > _maxNumLen) {
+            throw new StreamConstraintsException(String.format("Number value length (%d) exceeds the maximum allowed (%d)",
+                    length, _maxNumLen));
+        }
+    }
 }
